@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+       font-family: 'Abril Fatface', serif;
+      padding: 30px;
+      background: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+      background-repeat: repeat;
+      color: black;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    h1 {
+      color: rgb(96, 160, 139);
+       font-family: 'Playfair Display', serif;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .description-box {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 2px dashed goldenrod;
+      background: white;
+      border-radius: 10px;
+      font-size: 1.1rem;
+    }
+
+    .book-cover {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .book-cover img {
+      max-height: 300px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .description-box {
+        font-size: 1rem;
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="book-cover">
+    <img src="https://covers.openlibrary.org/b/olid/{{ book_id }}-M.jpg" alt="Book Cover" />
+  </div>
+
+  <h1>{{ title }}</h1>
+
+  <div class="description-box">
+    <p>{{ description if description else "No description available for this book." }}</p>
+  </div>
+
+</body>
+</html>

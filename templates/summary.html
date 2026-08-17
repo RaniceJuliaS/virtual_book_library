@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Summary Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;500&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Abril Fatface', serif;
+      background: url('https://img.freepik.com/free-photo/books-assortment-with-white-background_23-2148898300.jpg?ga=GA1.1.651854501.1746956577&semt=ais_hybrid&w=740') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      border: 1px solid goldenrod;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+       font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: rgb(96, 160, 139);
+      margin-bottom: 30px;
+    }
+
+    input[type="text"] {
+      width: 96%;
+      padding: 12px;
+      font-size: 1rem;
+       font-family: 'Abril Fatface', serif;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-family: 'Abril Fatface', serif;
+    }
+
+    button {
+       font-family: 'Abril Fatface', serif;
+      width: 20%;
+      padding: 12px;
+      font-size: 1rem;
+      margin-left: 250px;
+      background-color:  rgb(96, 160, 139);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color:  rgb(86, 145, 125);
+    }
+
+    #result {
+      margin-top: 25px;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.05);
+    }
+
+    #result h2 {
+       font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      text-align: center;
+      color: #333;
+    }
+
+    #result img {
+      max-width: 100%;
+      display: block;
+      margin: auto;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      align-content: center;
+    }
+
+    #result p {
+      margin: 5px 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      text-align: justify;
+      font-family: 'Abril Fatface', serif;
+    }
+
+    .error {
+      color: red;
+      font-family: 'Abril Fatface', serif;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Book Summary Generator</h1>
+    <input id="titleInput" type="text" placeholder="Enter book title..." />
+    <button onclick="fetchSummary()">Get Summary</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    async function fetchSummary() {
+      const title = document.getElementById('titleInput').value.trim();
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = 'Loading...';
+
+      if (!title) {
+        resultDiv.innerHTML = '<span class="error">Please enter a book title.</span>';
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/get-summary?book=${encodeURIComponent(title)}`);
+        const data = await response.json();
+
+        if (response.ok) {
+          resultDiv.innerHTML = `
+            <h2>${data.title}</h2>
+            ${data.cover_url ? `<img src="${data.cover_url}" alt="Book cover">` : ''}
+            <p><strong>Author:</strong> ${data.author}</p>
+            <p><strong>Published:</strong> ${data.published}</p>
+            <p><strong>Summary:</strong><br>${data.summary}</p>
+          `;
+        } else {
+          resultDiv.innerHTML = `<span class="error">${data.error}</span>`;
+        }
+      } catch (error) {
+        resultDiv.innerHTML = '<span class="error">Error fetching summary. Try again later.</span>';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Books</title>
+    <style>
+        form {
+            border: 2px solid goldenrod;
+            margin: 50px auto;
+            padding: 60px;
+            width: 50%;
+            text-align: left;
+            background-color: white;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: bold;
+            color: rgb(96, 160, 139);
+            font-family: 'Playfair Display', serif;
+        }
+
+        form label {
+            display: inline-block;
+            width: 140px;
+            margin-bottom: 10px;
+             font-family: 'Abril Fatface', serif;
+            color: rgb(96, 160, 139);
+            font-weight: bold;
+        }
+
+        form input, form textarea {
+            width: 60%;
+            padding: 8px;
+            margin-bottom: 15px;
+            color: rgb(96, 160, 139);
+             font-family: 'Abril Fatface', serif;
+        
+        }
+
+        textarea {
+            resize: vertical;
+            height: 50px;
+        }
+
+        .form-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .submit-btn {
+            text-align: center;
+        }
+
+        button {
+            width: 40%;
+            padding: 12px;
+            font-size: 1rem;
+            background-color: rgb(96, 160, 139);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Abril Fatface', serif;
+        }
+
+        button:hover {
+            background-color: rgb(86, 145, 125);
+        }
+        body{
+            background-image: url(https://img.freepik.com/free-photo/sheet-from-notepad-pencils-right_23-2147843218.jpg?ga=GA1.1.651854501.1746956577&semt=ais_hybrid&w=740);
+            background-size: cover;
+        }
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    color: rgb(96, 160, 139);
+    max-width: 400px;
+    width: 80%;
+}
+
+.confirm-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.confirm-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    background-color: rgb(96, 160, 139);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.confirm-buttons button:hover {
+    background-color: rgb(86, 145, 125);
+}
+
+    </style>
+</head>
+<body>
+    <h1>ENTER YOUR DETAILS</h1>
+    <form>
+        <div class="form-group">
+            <label>NAME</label>
+            <input type="text" placeholder="Name">
+        </div>
+        <div class="form-group">
+            <label>AGE</label>
+            <input type="number" placeholder="Age">
+        </div>
+        <div class="form-group">
+            <label>PHONE NUMBER</label>
+            <input type="text" placeholder="Phone" maxlength="10">
+        </div>
+        <div class="form-group">
+            <label>EMAIL</label>
+            <input type="email" placeholder="Email">
+        </div>
+        <div class="form-group">
+            <label>ADDRESS</label>
+            <textarea placeholder="Address"></textarea>
+        </div>
+        <div class="form-group">
+            <label>BOOK TITLE</label>
+            <input type="text" placeholder="Title">
+        </div>
+        <div class="form-group">
+            <label>BOOK GENRE</label>
+            <input type="text" placeholder="Genre">
+        </div>
+        <div class="form-group">
+            <label>UPLOAD YOUR BOOK</label>
+            <input type="file">
+        </div>
+        <div class="submit-btn">
+            <button type="submit">SUBMIT</button>
+        </div>
+    </form>
+    <div id="confirm-modal" class="popup-overlay">
+    <div class="popup-content">
+        <p>Are you sure you want to submit this form?</p>
+        <div class="confirm-buttons">
+            <button id="confirm-yes">Yes</button>
+            <button id="confirm-no">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const form = document.querySelector("form");
+    const confirmModal = document.getElementById("confirm-modal");
+    const confirmYes = document.getElementById("confirm-yes");
+    const confirmNo = document.getElementById("confirm-no");
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        confirmModal.style.display = "flex"; 
+    });
+
+    confirmYes.addEventListener("click", function () {
+        confirmModal.style.display = "none";
+        alert("Form submitted successfully!"); 
+        form.reset();
+    });
+
+    confirmNo.addEventListener("click", function () {
+        confirmModal.style.display = "none";
+    });
+</script>
+
+</body>
+</html>

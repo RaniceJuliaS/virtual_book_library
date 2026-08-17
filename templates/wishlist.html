@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Wishlist</title>
+  <style>
+    body {
+      font-family: 'Abril Fatface', serif;
+      text-align: center;
+      background: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+      background-repeat: repeat;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2{
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: rgb(96, 160, 139);
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .wishlist-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .book-card {
+      background-color: white;
+      border: 1px solid goldenrod;
+      border-radius: 12px;
+      padding: 15px;
+      width: 200px;
+      height: 320px; 
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .book-card:hover {
+      transform: scale(1.03);
+    }
+
+    .book-card img {
+      width: 100px;
+      height: 140px;
+      object-fit: cover;
+      margin: 0 auto 10px;
+      border-radius: 6px;
+    }
+
+    .book-title {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #222;
+      min-height: 40px;
+      margin-bottom: 5px;
+      overflow: hidden;
+    }
+
+    .book-author {
+      color: #666;
+      font-size: 0.9rem;
+      font-style: italic;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 8px;
+      font-size: 1rem;
+      background-color: rgb(96, 160, 139);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-family: 'Abril Fatface', serif;
+    }
+
+    button:hover {
+      background-color: rgb(86, 145, 125);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>YOUR FAVOURITES</h2>
+  <div class="wishlist-container">
+    {% for book in books %}
+      <div class="book-card">
+        <img src="https://covers.openlibrary.org/b/id/{{ book.cover_id }}-M.jpg" alt="{{ book.title }}">
+        <div class="book-title">{{ book.title }}</div>
+        <div class="book-author">{{ book.author }}</div>
+      </div>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

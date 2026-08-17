@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>homepage</title>
+    <style>
+.logo{
+    font-weight: bold;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: whitesmoke;
+    background-color:  rgb(96, 160, 139) ;
+    border-right: 1px solid goldenrod;
+    padding: 20px;
+    padding-top: 25px;
+}
+button{
+    float: right;
+    align-items: end;
+    color: white;
+    margin-top: 28px;
+    margin-left: 20px;
+    border: 40px;
+    border-radius: 20px;
+    height: 40px;
+    background-color: rgb(96, 160, 139) ;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-family: 'Abril Fatface', serif;
+    font-size: 1rem;
+}
+button:hover {
+            background-color:  rgb(86, 145, 125);
+        }
+
+.navbar {
+    background-color: white;
+    padding: 40px;
+    font-family: 'Abril Fatface', serif;
+    font-size: 1rem;
+}
+.navbar a {
+        color:  rgb(86, 145, 125);
+        text-decoration: none;
+        font-family: 'Abril Fatface', serif;
+        font-size: 15px;
+        margin: 20px;
+        
+        }
+.navbar a:hover{
+        color: goldenrod;
+    }
+
+.flex-container{
+    display: flex;
+    border: 1px solid goldenrod;
+    margin: 20px;
+    background-color: white;
+}
+h1{
+    float: right;
+    margin-top: 130px;
+    margin-left: 50px;
+    font-family: 'Playfair Display', serif;
+}
+p{
+  font-family: 'Playfair Display', serif;
+}
+.dropdown {
+          
+    display:inline-block;
+      }
+
+.dropdown-content {
+          display: none;
+          position: absolute;
+          background-color: white;
+          border: 1px solid goldenrod;
+      }
+
+.dropdown-content a {
+          color:  rgb(86, 145, 125);
+          font-family: 'Abril Fatface', serif;
+          display: block;
+      }
+.dropdown:hover .dropdown-content {
+          display: block;
+          color:  goldenrod;
+}
+
+.image-text-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    gap: 40px;
+    
+    
+    margin: 40px;
+    border-radius: 10px;
+}
+
+.image-text-container img {
+    width: 300px;
+    height: auto;
+    
+}
+
+.text-content {
+    max-width: 500px;
+    font-family: 'Playfair Display', serif;
+}
+
+.text-content h2 {
+    margin-bottom: 15px;
+    font-size: 2rem;
+    color: #333;
+}
+
+.text-content p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+}
+#genre-books {
+      margin: 40px 20px;
+    }
+
+    #genre-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    #genre-books-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .book-card {
+      border: 1px solid goldenrod;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      background-color: #f9f9f9;
+      box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+      cursor: default;
+      transition: transform 0.2s ease;
+    }
+
+    .book-card:hover {
+      transform: scale(1.03);
+      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .book-card img {
+      width: 100%;
+      height: auto;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .book-card h3 {
+      font-size: 1.1rem;
+      margin: 10px 0 5px;
+      color: #444;
+    }
+
+    .book-card p {
+      font-size: 0.95rem;
+      color: #777;
+    }
+</style>
+</head>
+<body>
+    <div class="flex-container">
+    <div class="logo">Book Bot</div>
+    <div class="navbar">
+        <a href="/summary">SUMMARY GENERATOR</a>
+        <div class="dropdown">
+            <a href="#">GENRES</a>
+            <div class="dropdown-content">
+            <a href="/genre?name=fantasy">FANTASY</a>
+            <a href="/genre?name=comedy">COMEDY</a>
+            <a href="/genre?name=horror">HORROR</a>
+            <a href="/genre?name=science fiction">SCIENCE FICTION</a>
+            <a href="/genre?name=thriller">THRILLER</a>
+            <a href="/genre?name=mystery">MYSTERY</a>
+            <a href="/genre?name=history">HISTORY</a>
+            <a href="/genre?name=biographies">BIOGRAPHIES</a>
+            <a href="/genre?name=children">CHILDREN</a>
+            <a href="/genre?name=adventure">ADVENTURE</a>
+            <a href="/genre?name=drama">DRAMA</a>
+        </div>
+        </div>
+        <a href="/submit_books">SUBMIT BOOKS</a>
+        <a href="/reviews">REVIEWS</a>
+        <a href="/books">BOOKS</a>
+    </div>
+    <a href="/wishlist"><button>FAVOURITES</button></a>
+    </div>
+    <div class="image-text-container">
+    <img src="https://img.freepik.com/free-vector/library-reception-concept-illustration_114360-21523.jpg?ga=GA1.1.651854501.1746956577&semt=ais_hybrid&w=740" style="width: 500px; height: 400px;" alt="Book Image">
+    <div class="text-content">
+        <h2>Explore New Worlds</h2>
+        <p>
+            Dive into a world of knowledge, imagination, and storytelling. Discover book summaries, submit your own, and connect with fellow readers.
+        </p>
+        
+    </div>
+</div>
+   </div>
+   <div id="genre-books">
+  <h2 id="genre-heading"></h2>
+  <div id="genre-books-container"></div>
+</div>
+<script>
+function loadGenre(genre) {
+  const container = document.getElementById("genre-books-container");
+  const heading = document.getElementById("genre-heading");
+
+  heading.textContent = `${genre.toUpperCase()} BOOKS`;
+  container.innerHTML = `<p>Loading ${genre} books...</p>`;
+
+  fetch(`/api/genre-books?genre=${encodeURIComponent(genre)}`)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+      return response.json();
+    })
+    .then((books) => {
+      if (!Array.isArray(books) || books.length === 0) {
+        container.innerHTML = `<p>No books found for "${genre}".</p>`;
+        return;
+      }
+      container.innerHTML = "";
+      books.forEach((book) => {
+        const card = document.createElement("div");
+        card.className = "book-card";
+        const cover = book.cover_url
+          ? book.cover_url
+          : "https://via.placeholder.com/128x190?text=No+Cover";
+
+        card.innerHTML = `
+          <img src="${cover}" alt="Cover of ${book.title}" />
+          <h3>${book.title}</h3>
+          <p>${book.author}</p>
+        `;
+
+        container.appendChild(card);
+      });
+    })
+    .catch((error) => {
+      container.innerHTML = `<p>Error loading books: ${error.message}</p>`;
+    });
+}
+</script>
+<footer style="text-align: center; padding: 15px; background-color: #f2f2f2; color: #555;">
+    <p>© 2025 Book Bot. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

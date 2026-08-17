@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sign Up</title></head>
+<style>
+    form {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    border: 1.5px solid goldenrod;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: 'Abril Fatface', serif;
+}
+
+    h1{
+        text-align: center;
+        font-weight: bold;
+        padding: 10px;
+        font-family: 'Playfair Display', serif;
+        color: rgb(96, 160, 139);
+    }
+     button {
+            width: 100px;
+            padding: 10px;
+            font-size: 1rem;
+            background-color: rgb(96, 160, 139);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Abril Fatface', serif;
+            margin-left: 150px;
+        }
+
+        button:hover {
+            background-color: rgb(86, 145, 125);
+        }
+        form label {
+            display: inline-block;
+            width: 140px;
+            margin-bottom: 10px;
+            color: rgb(96, 160, 139);
+            font-weight: bold;
+            font-family: 'Abril Fatface', serif;
+        }
+
+        form input {
+            width: 40%;
+            padding: 8px;
+            margin-bottom: 15px;
+            color: rgb(96, 160, 139);
+        
+        }
+        body{
+            background-image: url(https://img.freepik.com/premium-photo/green-paper-craft-hexagon-patterned-template_53876-1022862.jpg?ga=GA1.1.651854501.1746956577&semt=ais_hybrid&w=740);
+            background-size: cover;
+        }
+</style>
+<body>
+    <h1>Sign Up</h1>
+    <form method="POST" action="/signup">
+        <label>USERNAME</label><input type="text" name="username" required><br><br>
+        <label>PASSWORD</label> <input type="password" name="password" required><br><br>
+        <button type="submit">Sign Up</button>
+    </form>
+    
+</body>
+</html>
